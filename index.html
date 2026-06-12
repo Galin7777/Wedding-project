@@ -120,15 +120,30 @@ body { background: #FAF6F1; }
   z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px;
   animation: fadeIn 2s ease 1.4s both;
 }
-.hero-scroll span {
-  font-family: 'Lato', sans-serif; font-weight: 300; font-size: 10px;
-  letter-spacing: 3px; text-transform: uppercase; color: #9B8E8A;
+.hero-scroll svg {
+  width: 20px; height: 20px; stroke: #D4A5A0; fill: none;
+  animation: scrollPulse 2s ease-in-out infinite;
 }
 .scroll-line {
   width: 1px; height: 40px;
   background: linear-gradient(to bottom, #D4A5A0, transparent);
-  animation: scrollPulse 2s ease-in-out infinite;
 }
+
+/* ── КНОПКА НАВЕРХ ── */
+.back-to-top {
+  position: fixed; bottom: 36px; right: 36px; z-index: 100;
+  width: 44px; height: 44px;
+  background: #FFFCFA; border: 1px solid #D4A5A0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; text-decoration: none;
+  opacity: 0; pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease, background 0.3s ease;
+}
+.back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-to-top:hover { background: #B8857E; border-color: #B8857E; }
+.back-to-top:hover svg { stroke: #FFFCFA; }
+.back-to-top svg { width: 18px; height: 18px; stroke: #B8857E; fill: none; transition: stroke 0.3s; }
 
 /* ══════════════════════════════════
    БЛОК 2 — ИСТОРИЯ ПАРЫ
@@ -664,7 +679,9 @@ body { background: #FAF6F1; }
     </div>
   </div>
   <div class="hero-scroll">
-    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
     <div class="scroll-line"></div>
   </div>
 </section>
@@ -862,6 +879,13 @@ body { background: #FAF6F1; }
   <p class="rsvp-deadline">Просим подтвердить до <strong>[Дата дедлайна]</strong></p>
 </section>
 
+<!-- Кнопка наверх -->
+<a href="#" class="back-to-top" id="backToTop" aria-label="Наверх">
+  <svg viewBox="0 0 24 24" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</a>
+
 <!-- ══════════════════════════════════
      БЛОК 7 — ФИНАЛ
 ══════════════════════════════════ -->
@@ -916,6 +940,12 @@ document.querySelectorAll('.guest-btn').forEach(btn => {
     document.getElementById('guestsValue').value = btn.dataset.val;
   });
 });
+
+// Кнопка наверх
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backBtn.classList.toggle('visible', window.scrollY > 400);
+}, { passive: true });
 
 // RSVP форма
 document.getElementById('rsvpForm').addEventListener('submit', function(e) {
