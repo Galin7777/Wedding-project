@@ -1,0 +1,258 @@
+<!--
+  БЛОК 7: ФИНАЛЬНЫЙ БЛОК
+  Платформа: Tilda Zero Block
+-->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .final {
+    background: #5C3D35;
+    padding: 140px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Декоративные фоновые акценты */
+  .final::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 15% 30%, #B8857E20 0%, transparent 55%),
+      radial-gradient(ellipse 50% 60% at 85% 70%, #D4A5A015 0%, transparent 50%),
+      radial-gradient(ellipse 40% 40% at 50% 50%, #7A504520 0%, transparent 60%);
+  }
+
+  /* Декоративная рамка */
+  .final-frame {
+    position: absolute;
+    top: 40px; right: 40px; bottom: 40px; left: 40px;
+    border: 1px solid #B8857E22;
+    pointer-events: none;
+  }
+
+  .final-frame::before {
+    content: '';
+    position: absolute;
+    top: 12px; right: 12px; bottom: 12px; left: 12px;
+    border: 1px solid #B8857E15;
+  }
+
+  /* ── КОНТЕНТ ── */
+  .final-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  .final-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Верхний орнамент */
+  .final-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: #D4A5A0;
+    letter-spacing: 12px;
+    margin-bottom: 40px;
+    display: block;
+    opacity: 0.7;
+  }
+
+  /* Основная фраза */
+  .final-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 52px;
+    line-height: 1.3;
+    color: #FAF6F1;
+    margin-bottom: 32px;
+  }
+
+  .final-quote em {
+    color: #D4A5A0;
+    font-style: normal;
+  }
+
+  /* Разделитель */
+  .final-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .final-divider::before,
+  .final-divider::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 1px;
+    background: #D4A5A040;
+  }
+
+  .final-divider span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: #D4A5A0;
+  }
+
+  /* Имена */
+  .final-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 36px;
+    color: #F2D9D0;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  /* Дата */
+  .final-date {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9B8E8A;
+    margin-bottom: 64px;
+  }
+
+  /* ── ССЫЛКА НА RSVP ── */
+  .final-cta {
+    display: inline-block;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #D4A5A0;
+    text-decoration: none;
+    border: 1px solid #D4A5A040;
+    padding: 14px 40px;
+    transition: border-color 0.3s, color 0.3s;
+    margin-bottom: 80px;
+    display: inline-block;
+  }
+
+  .final-cta:hover {
+    border-color: #D4A5A0;
+    color: #FAF6F1;
+  }
+
+  /* ── НИЖНЯЯ ЧАСТЬ ── */
+  .final-footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid #B8857E20;
+    padding-top: 40px;
+    margin-top: 0;
+    opacity: 0;
+    transition: opacity 1s ease 0.4s;
+  }
+
+  .final-footer.visible {
+    opacity: 1;
+  }
+
+  .final-footer p {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9B8E8A;
+    opacity: 0.6;
+  }
+
+  /* ── АДАПТИВ: TABLET ── */
+  @media (max-width: 768px) {
+    .final { padding: 100px 40px; }
+    .final-quote { font-size: 38px; }
+    .final-names { font-size: 28px; }
+    .final-frame { top: 24px; right: 24px; bottom: 24px; left: 24px; }
+  }
+
+  /* ── АДАПТИВ: MOBILE ── */
+  @media (max-width: 430px) {
+    .final { padding: 80px 20px; }
+    .final-quote { font-size: 30px; }
+    .final-names { font-size: 24px; }
+    .final-ornament { font-size: 18px; letter-spacing: 8px; }
+    .final-frame { top: 16px; right: 16px; bottom: 16px; left: 16px; }
+    .final-divider::before,
+    .final-divider::after { width: 48px; }
+  }
+
+</style>
+</head>
+<body>
+
+<section class="final">
+
+  <!-- Декоративная рамка -->
+  <div class="final-frame"></div>
+
+  <!-- Основной контент -->
+  <div class="final-content" id="finalContent">
+
+    <span class="final-ornament">✦ · ✦ · ✦</span>
+
+    <blockquote class="final-quote">
+      Будем рады разделить<br>
+      этот <em>особенный день</em><br>
+      вместе с вами
+    </blockquote>
+
+    <div class="final-divider"><span>✦</span></div>
+
+    <p class="final-names">
+      [Имя невесты] &amp; [Имя жениха]
+    </p>
+
+    <p class="final-date">[Дата свадьбы]</p>
+
+    <a class="final-cta" href="#rsvp">Подтвердить присутствие</a>
+
+  </div>
+
+  <!-- Подвал -->
+  <div class="final-footer" id="finalFooter">
+    <p>Создано с любовью · [Дата свадьбы]</p>
+  </div>
+
+</section>
+
+<script>
+  const content = document.getElementById('finalContent');
+  const footer = document.getElementById('finalFooter');
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      content.classList.add('visible');
+      footer.classList.add('visible');
+      observer.disconnect();
+    }
+  }, { threshold: 0.2 });
+
+  observer.observe(content);
+</script>
+
+</body>
+</html>

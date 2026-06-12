@@ -1,0 +1,332 @@
+<!--
+  БЛОК 5: ДРЕСС-КОД
+  Платформа: Tilda Zero Block
+-->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .dresscode {
+    background: #FFFCFA;
+    padding: 120px 80px;
+  }
+
+  /* ── ЗАГОЛОВОК ── */
+  .section-label {
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9B8E8A;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 52px;
+    color: #5C3D35;
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: #B8857E;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 80px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: #E8DDD0;
+  }
+
+  .section-divider span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #D4A5A0;
+  }
+
+  /* ── ОСНОВНОЙ БЛОК ── */
+  .dresscode-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ── СТИЛЬ (ДВЕ КОЛОНКИ) ── */
+  .dresscode-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 80px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .dresscode-cols.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dress-col {
+    background: #FAF6F1;
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .dress-col-icon {
+    font-size: 32px;
+    color: #D4A5A0;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .dress-col-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9B8E8A;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .dress-col-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 30px;
+    color: #5C3D35;
+    margin-bottom: 16px;
+  }
+
+  .dress-col-text {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #9B8E8A;
+  }
+
+  /* ── ЦВЕТОВАЯ ПАЛИТРА ── */
+  .palette-section {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+  }
+
+  .palette-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .palette-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 28px;
+    color: #5C3D35;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .palette-row {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 24px;
+  }
+
+  .palette-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    max-width: 140px;
+  }
+
+  .swatch-color {
+    width: 100%;
+    height: 80px;
+    transition: transform 0.3s ease;
+  }
+
+  .swatch-color:hover {
+    transform: scaleY(1.08);
+  }
+
+  .swatch-name {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #9B8E8A;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* ── ЗАПРЕТ ── */
+  .dresscode-note {
+    margin-top: 48px;
+    padding: 28px 40px;
+    border: 1px solid #E8DDD0;
+    text-align: center;
+  }
+
+  .dresscode-note p {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #9B8E8A;
+  }
+
+  .dresscode-note strong {
+    font-weight: 400;
+    color: #B8857E;
+  }
+
+  /* ── АДАПТИВ: TABLET ── */
+  @media (max-width: 768px) {
+    .dresscode { padding: 80px 40px; }
+    .section-title { font-size: 40px; }
+    .dresscode-cols { grid-template-columns: 1fr; gap: 24px; }
+    .palette-swatch { max-width: 80px; }
+    .swatch-color { height: 60px; }
+    .swatch-name { font-size: 10px; }
+  }
+
+  /* ── АДАПТИВ: MOBILE ── */
+  @media (max-width: 430px) {
+    .dresscode { padding: 60px 20px; }
+    .section-title { font-size: 32px; }
+    .section-divider { margin-bottom: 48px; }
+    .dress-col { padding: 32px 24px; }
+    .dresscode-note { padding: 24px 20px; }
+    .palette-swatch { max-width: 60px; }
+    .swatch-color { height: 50px; }
+  }
+
+</style>
+</head>
+<body>
+
+<section class="dresscode">
+
+  <p class="section-label">Стиль</p>
+  <h2 class="section-title">Дресс-<em>код</em></h2>
+  <div class="section-divider"><span>✦</span></div>
+
+  <div class="dresscode-inner">
+
+    <!-- Колонки для дам и кавалеров -->
+    <div class="dresscode-cols">
+
+      <div class="dress-col">
+        <span class="dress-col-icon">✿</span>
+        <span class="dress-col-label">Для дам</span>
+        <h3 class="dress-col-title">Вечерний наряд</h3>
+        <p class="dress-col-text">
+          Элегантное вечернее или коктейльное платье.<br>
+          Приветствуются пудровые, кремовые, бежевые и нежно-розовые тона.<br>
+          Каблук или нарядная обувь.
+        </p>
+      </div>
+
+      <div class="dress-col">
+        <span class="dress-col-icon">◈</span>
+        <span class="dress-col-label">Для кавалеров</span>
+        <h3 class="dress-col-title">Смокинг или костюм</h3>
+        <p class="dress-col-text">
+          Классический тёмный костюм или смокинг.<br>
+          Рубашка, галстук или бабочка.<br>
+          Приветствуются оттенки серого, синего, тёмно-коричневого.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Цветовая палитра -->
+    <div class="palette-section">
+
+      <h3 class="palette-title">Рекомендуемые цвета</h3>
+
+      <div class="palette-row">
+
+        <div class="palette-swatch">
+          <div class="swatch-color" style="background:#FAF6F1;"></div>
+          <span class="swatch-name">Ivory</span>
+        </div>
+        <div class="palette-swatch">
+          <div class="swatch-color" style="background:#F2D9D0;"></div>
+          <span class="swatch-name">Blush</span>
+        </div>
+        <div class="palette-swatch">
+          <div class="swatch-color" style="background:#D4A5A0;"></div>
+          <span class="swatch-name">Rose</span>
+        </div>
+        <div class="palette-swatch">
+          <div class="swatch-color" style="background:#E8DDD0;"></div>
+          <span class="swatch-name">Champagne</span>
+        </div>
+        <div class="palette-swatch">
+          <div class="swatch-color" style="background:#9B8E8A;"></div>
+          <span class="swatch-name">Mauve</span>
+        </div>
+        <div class="palette-swatch">
+          <div class="swatch-color" style="background:#5C3D35;"></div>
+          <span class="swatch-name">Mocha</span>
+        </div>
+
+      </div>
+
+      <!-- Примечание -->
+      <div class="dresscode-note">
+        <p>
+          Просим воздержаться от <strong>белого и молочного цвета</strong> — это цвет невесты.<br>
+          Яркие и кричащие наряды нежелательны. Будем рады вашей элегантности.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  const els = document.querySelectorAll('.dresscode-cols, .palette-section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  els.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

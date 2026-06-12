@@ -1,0 +1,427 @@
+<!--
+  БЛОК 6: RSVP ФОРМА
+  Платформа: Tilda Zero Block
+  Примечание: для работы формы подключить Tilda Forms или использовать свой бэкенд
+-->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .rsvp {
+    background: #FAF6F1;
+    padding: 120px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Фоновый акцент */
+  .rsvp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 20%, #F2D9D030 0%, transparent 55%),
+      radial-gradient(ellipse 50% 70% at 20% 80%, #E8DDD025 0%, transparent 50%);
+  }
+
+  /* ── ЗАГОЛОВОК ── */
+  .section-label {
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9B8E8A;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 52px;
+    color: #5C3D35;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: #B8857E;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    color: #9B8E8A;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 20px 0 60px;
+    position: relative;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: #E8DDD0;
+  }
+
+  .section-divider span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #D4A5A0;
+  }
+
+  /* ── ФОРМА ── */
+  .rsvp-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #FFFCFA;
+    padding: 56px 64px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .rsvp-form.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── ПОЛЯ ── */
+  .field {
+    margin-bottom: 32px;
+  }
+
+  .field-label {
+    display: block;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9B8E8A;
+    margin-bottom: 10px;
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #E8DDD0;
+    padding: 10px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 20px;
+    color: #5C3D35;
+    outline: none;
+    appearance: none;
+    transition: border-color 0.3s ease;
+    resize: none;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: #D4A5A0;
+    font-style: italic;
+  }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-bottom-color: #B8857E;
+  }
+
+  /* ── КОЛИЧЕСТВО ГОСТЕЙ (КНОПКИ) ── */
+  .guests-row {
+    display: flex;
+    gap: 0;
+  }
+
+  .guest-btn {
+    flex: 1;
+    padding: 12px 8px;
+    background: transparent;
+    border: 1px solid #E8DDD0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: #9B8E8A;
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+    margin-right: -1px;
+  }
+
+  .guest-btn:hover {
+    background: #F2D9D0;
+    color: #5C3D35;
+    border-color: #D4A5A0;
+    z-index: 1;
+    position: relative;
+  }
+
+  .guest-btn.active {
+    background: #B8857E;
+    color: #FFFCFA;
+    border-color: #B8857E;
+    z-index: 2;
+    position: relative;
+  }
+
+  /* ── RADIO ПРИСУТСТВИЕ ── */
+  .radio-row {
+    display: flex;
+    gap: 24px;
+  }
+
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .radio-option input[type="radio"] {
+    display: none;
+  }
+
+  .radio-custom {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #D4A5A0;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.25s;
+  }
+
+  .radio-option input[type="radio"]:checked + .radio-custom {
+    border-color: #B8857E;
+  }
+
+  .radio-option input[type="radio"]:checked + .radio-custom::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #B8857E;
+  }
+
+  .radio-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #5C3D35;
+  }
+
+  /* ── КНОПКА ОТПРАВКИ ── */
+  .submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px;
+    background: transparent;
+    border: 1px solid #B8857E;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #B8857E;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .submit-btn:hover {
+    background: #B8857E;
+    color: #FFFCFA;
+  }
+
+  /* ── СООБЩЕНИЕ ОБ УСПЕХЕ ── */
+  .rsvp-success {
+    display: none;
+    text-align: center;
+    padding: 48px 0;
+  }
+
+  .rsvp-success.show { display: block; }
+
+  .success-icon {
+    font-size: 40px;
+    color: #D4A5A0;
+    margin-bottom: 20px;
+  }
+
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: #5C3D35;
+    margin-bottom: 12px;
+  }
+
+  .success-text {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    color: #9B8E8A;
+    line-height: 1.8;
+  }
+
+  /* ── ДЕДЛАЙН ── */
+  .rsvp-deadline {
+    text-align: center;
+    margin-top: 32px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #9B8E8A;
+    position: relative;
+  }
+
+  .rsvp-deadline strong {
+    color: #B8857E;
+    font-weight: 400;
+  }
+
+  /* ── АДАПТИВ: TABLET ── */
+  @media (max-width: 768px) {
+    .rsvp { padding: 80px 40px; }
+    .section-title { font-size: 40px; }
+    .rsvp-form { padding: 40px 40px; }
+  }
+
+  /* ── АДАПТИВ: MOBILE ── */
+  @media (max-width: 430px) {
+    .rsvp { padding: 60px 20px; }
+    .section-title { font-size: 32px; }
+    .rsvp-form { padding: 32px 24px; }
+    .radio-row { flex-direction: column; gap: 16px; }
+    .guest-btn { font-size: 16px; padding: 10px 4px; }
+  }
+
+</style>
+</head>
+<body>
+
+<section class="rsvp" id="rsvp">
+
+  <p class="section-label">Подтверждение</p>
+  <h2 class="section-title"><em>RSVP</em></h2>
+  <p class="section-subtitle">Пожалуйста, подтвердите своё присутствие,<br>чтобы мы могли подготовиться к встрече с вами.</p>
+  <div class="section-divider"><span>✦</span></div>
+
+  <form class="rsvp-form" id="rsvpForm">
+
+    <!-- Имя -->
+    <div class="field">
+      <label class="field-label" for="name">Ваше имя</label>
+      <input type="text" id="name" name="name" placeholder="Имя и фамилия" required>
+    </div>
+
+    <!-- Присутствие -->
+    <div class="field">
+      <span class="field-label">Вы придёте?</span>
+      <div class="radio-row">
+        <label class="radio-option">
+          <input type="radio" name="attend" value="yes" checked>
+          <span class="radio-custom"></span>
+          <span class="radio-text">С радостью!</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="attend" value="no">
+          <span class="radio-custom"></span>
+          <span class="radio-text">К сожалению, нет</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Количество гостей -->
+    <div class="field">
+      <span class="field-label">Количество гостей</span>
+      <div class="guests-row">
+        <button type="button" class="guest-btn active" data-val="1">1</button>
+        <button type="button" class="guest-btn" data-val="2">2</button>
+        <button type="button" class="guest-btn" data-val="3">3</button>
+        <button type="button" class="guest-btn" data-val="4">4+</button>
+      </div>
+      <input type="hidden" name="guests" id="guestsValue" value="1">
+    </div>
+
+    <!-- Комментарий -->
+    <div class="field">
+      <label class="field-label" for="comment">Комментарий</label>
+      <textarea id="comment" name="comment" rows="3" placeholder="Особые пожелания, аллергии..."></textarea>
+    </div>
+
+    <!-- Кнопка -->
+    <button type="submit" class="submit-btn">Подтвердить присутствие</button>
+
+    <!-- Успех -->
+    <div class="rsvp-success" id="rsvpSuccess">
+      <div class="success-icon">✦</div>
+      <h3 class="success-title">Спасибо!</h3>
+      <p class="success-text">Мы получили ваш ответ и очень рады<br>видеть вас на нашем торжестве.</p>
+    </div>
+
+  </form>
+
+  <p class="rsvp-deadline">Просим подтвердить до <strong>[Дата дедлайна]</strong></p>
+
+</section>
+
+<script>
+  // Scroll-анимация
+  const form = document.querySelector('.rsvp-form');
+  const obs = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { form.classList.add('visible'); obs.disconnect(); }
+  }, { threshold: 0.15 });
+  obs.observe(form);
+
+  // Выбор количества гостей
+  const guestBtns = document.querySelectorAll('.guest-btn');
+  const guestsVal = document.getElementById('guestsValue');
+  guestBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      guestBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      guestsVal.value = btn.dataset.val;
+    });
+  });
+
+  // Отправка формы (заглушка — заменить на реальный обработчик)
+  document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.querySelectorAll('.field, .submit-btn').forEach(el => el.style.display = 'none');
+    document.getElementById('rsvpSuccess').classList.add('show');
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!--
+  БЛОК 4: ТАЙМЛАЙН ДНЯ
+  Платформа: Tilda Zero Block
+-->
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .timeline-section {
+    background: #F2D9D0;
+    padding: 120px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Декоративный фон */
+  .timeline-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 20%, #FFFCFA30 0%, transparent 50%),
+      radial-gradient(ellipse 60% 80% at 90% 80%, #E8DDD040 0%, transparent 50%);
+  }
+
+  /* ── ЗАГОЛОВОК ── */
+  .section-label {
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #9B8E8A;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 52px;
+    color: #5C3D35;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: #B8857E;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 80px;
+    position: relative;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: #B8857E;
+    opacity: 0.4;
+  }
+
+  .section-divider span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    color: #B8857E;
+  }
+
+  /* ── ТАЙМЛАЙН ── */
+  .timeline {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* Центральная вертикальная линия */
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, #B8857E 10%, #B8857E 90%, transparent);
+    transform: translateX(-50%);
+    opacity: 0.35;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 56px;
+    position: relative;
+    opacity: 0;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  /* Нечётные — время слева */
+  .timeline-item:nth-child(odd) {
+    flex-direction: row;
+    transform: translateX(-20px);
+  }
+
+  .timeline-item:nth-child(odd) .tl-time {
+    text-align: right;
+    padding-right: 36px;
+  }
+
+  .timeline-item:nth-child(odd) .tl-content {
+    text-align: left;
+    padding-left: 36px;
+  }
+
+  /* Чётные — время справа */
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+    transform: translateX(20px);
+  }
+
+  .timeline-item:nth-child(even) .tl-time {
+    text-align: left;
+    padding-left: 36px;
+  }
+
+  .timeline-item:nth-child(even) .tl-content {
+    text-align: right;
+    padding-right: 36px;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ── ВРЕМЯ ── */
+  .tl-time {
+    flex: 1;
+    padding-top: 4px;
+  }
+
+  .tl-time-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: #5C3D35;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .tl-time-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #9B8E8A;
+  }
+
+  /* ── ТОЧКА ── */
+  .tl-dot {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #FFFCFA;
+    border: 2px solid #B8857E;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-dot::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #B8857E;
+  }
+
+  /* ── КОНТЕНТ ── */
+  .tl-content {
+    flex: 1;
+    padding-top: 2px;
+  }
+
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: #5C3D35;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .tl-desc {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #9B8E8A;
+  }
+
+  /* ── АДАПТИВ: TABLET ── */
+  @media (max-width: 768px) {
+    .timeline-section { padding: 80px 40px; }
+    .section-title { font-size: 40px; }
+
+    .timeline::before { left: 20px; }
+
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+      flex-direction: row;
+      transform: translateX(0);
+      padding-left: 52px;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: 14px;
+      top: 8px;
+    }
+
+    .tl-time { display: none; }
+
+    .tl-content,
+    .timeline-item:nth-child(even) .tl-content {
+      text-align: left;
+      padding: 0;
+    }
+  }
+
+  /* ── АДАПТИВ: MOBILE ── */
+  @media (max-width: 430px) {
+    .timeline-section { padding: 60px 20px; }
+    .section-title { font-size: 32px; }
+    .section-divider { margin-bottom: 48px; }
+    .tl-title { font-size: 20px; }
+  }
+
+</style>
+</head>
+<body>
+
+<section class="timeline-section">
+
+  <p class="section-label">Программа</p>
+  <h2 class="section-title">День <em>свадьбы</em></h2>
+  <div class="section-divider"><span>✦</span></div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="tl-time">
+        <span class="tl-time-value">[00:00]</span>
+        <span class="tl-time-label">Начало</span>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <h3 class="tl-title">Встреча гостей</h3>
+        <p class="tl-desc">Приём гостей, приветственные напитки и лёгкие закуски</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-time">
+        <span class="tl-time-value">[00:00]</span>
+        <span class="tl-time-label"></span>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <h3 class="tl-title">Выездная церемония</h3>
+        <p class="tl-desc">Торжественная регистрация брака в присутствии самых близких</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-time">
+        <span class="tl-time-value">[00:00]</span>
+        <span class="tl-time-label"></span>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <h3 class="tl-title">Фотосессия</h3>
+        <p class="tl-desc">Совместные снимки на память — тихий момент для новобрачных</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-time">
+        <span class="tl-time-value">[00:00]</span>
+        <span class="tl-time-label"></span>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <h3 class="tl-title">Банкет</h3>
+        <p class="tl-desc">Праздничный ужин, тосты и танцы до самого утра</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-time">
+        <span class="tl-time-value">[00:00]</span>
+        <span class="tl-time-label">Финал</span>
+      </div>
+      <div class="tl-dot"></div>
+      <div class="tl-content">
+        <h3 class="tl-title">Торт и фейерверк</h3>
+        <p class="tl-desc">Сладкое завершение вечера и яркий финальный аккорд</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+  const items = document.querySelectorAll('.timeline-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  items.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
